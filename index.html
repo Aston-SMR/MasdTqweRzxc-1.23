@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baccarat MTR Black Gold Ultimate</title>
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont;
+  background:#000;
+  color:#f2dfaf;
+}
+.container{
+  max-width:480px;
+  margin:auto;
+  padding:10px;
+}
+.box{
+  border:1px solid #4a3717;
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:10px;
+}
+.title{
+  text-align:center;
+  font-weight:900;
+  font-size:18px;
+}
+
+/* 卡區 */
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.card{
+  border:1px solid #4a3717;
+  border-radius:10px;
+  padding:8px;
+  text-align:center;
+}
+
+/* 按鍵 */
+.keys{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+}
+.btn{
+  border:1px solid #4a3717;
+  border-radius:10px;
+  padding:10px 0;
+  text-align:center;
+  font-weight:900;
+}
+.btn:active{
+  background:#d4af37;
+  color:#000;
+}
+
+/* 歷史 */
+.history{
+  max-height:260px;
+  overflow:auto;
+}
+.h-item{
+  border:1px solid #4a3717;
+  border-radius:12px;
+  padding:8px;
+  margin-bottom:6px;
+}
+
+/* 放大版 */
+.h-grid{
+  display:grid;
+  grid-template-columns:78px 1fr 62px;
+  gap:5px;
+  align-items:center;
+}
+.h-cards{
+  font-size:10px;
+}
+.h-mtr{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4px;
+}
+.h-mtr div{
+  font-size:10px;
+  padding:7px 3px;
+  border-radius:9px;
+  text-align:center;
+  font-weight:900;
+  color:#111;
+}
+
+/* 顏色 */
+.hit{background:#16a34a;}
+.miss{background:#dc2626;}
+.draw{background:#64748b;}
+
+.h-result{
+  font-size:10px;
+  text-align:center;
+  border-radius:999px;
+  padding:8px 4px;
+  font-weight:900;
+  color:#111;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="box title">
+Baccarat MTR<br>BLACK GOLD ULTIMATE
+</div>
+
+<div class="box cards">
+<div class="card">PLAYER</div>
+<div class="card">BANKER</div>
+</div>
+
+<div class="box">
+<div class="keys" id="keys"></div>
+</div>
+
+<div class="box history" id="history">
+</div>
+
+</div>
+
+<script>
+
+/* ====== 牌鍵 ====== */
+const cards=["A","2","3","4","5","6","7","8","9","10","J","Q","K","不補"];
+const keys=document.getElementById("keys");
+
+cards.forEach(c=>{
+  const d=document.createElement("div");
+  d.className="btn";
+  d.innerText=c;
+  d.onclick=()=>alert("你按了 "+c);
+  keys.appendChild(d);
+});
+
+/* ====== 測試歷史 ====== */
+const history=document.getElementById("history");
+
+function addHistory(){
+  const div=document.createElement("div");
+  div.className="h-item";
+
+  div.innerHTML=`
+  <div class="h-grid">
+    <div class="h-cards">
+      閒: 9 7<br>莊: 4 Q 5
+    </div>
+
+    <div class="h-mtr">
+      <div class="hit">M<br>閒(準)</div>
+      <div class="miss">T<br>莊(失敗)</div>
+      <div class="hit">R<br>閒(準)</div>
+    </div>
+
+    <div class="h-result draw">實際<br>閒</div>
+  </div>
+  `;
+  history.prepend(div);
+}
+
+/* 先放幾筆 */
+for(let i=0;i<8;i++) addHistory();
+
+</script>
+
+</body>
+</html>
